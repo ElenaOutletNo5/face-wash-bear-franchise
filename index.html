@@ -512,25 +512,24 @@
         // а запрос спокойно доходит в фоне.
         var thanksTimer = setTimeout(showThanks, 700);
 
-        fetch('https://formsubmit.co/ajax/E89193642067@yandex.ru', {
+        fetch('https://api.formtomail.ru/send', {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
+            'Authorization': 'Bearer g4kUNFY8Ri0LN7L1',
+            'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            'Имя': name,
-            'Телефон': phone.value,
-            _subject: 'Заявка с сайта франшизы FACE WASH BEAR',
-            _template: 'table',
-            _captcha: 'false'
+            title: 'Новая заявка — Franchise Face Wash Bear',
+            body: {
+              'Имя': name,
+              'Телефон': phone.value,
+              'Сайт': 'franchise.facewashbear.ru'
+            }
           })
         }).then(function (response) {
           if (!response.ok) throw new Error('status');
           return response.json();
-        }).then(function (data) {
-          var queued = data && /activat/i.test(String(data.message || ''));
-          if (!data || (String(data.success) !== 'true' && !queued)) throw new Error('send');
+        }).then(function () {
           clearTimeout(thanksTimer);
           showThanks();
         }).catch(function () {
