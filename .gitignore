@@ -1,0 +1,5 @@
+# Local Zen copy helpers — never publish to the live site
+статьи/копировать*.html
+tools_add_*.py
+tools_add_two_articles.py
+images/scientist.jpg
