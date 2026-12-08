@@ -3,3 +3,8 @@
 tools_add_*.py
 tools_add_two_articles.py
 images/scientist.jpg
+
+# Article tracking — local only, not for GitHub Pages
+учёт-статей.xlsx
+учёт-статей.md
+
